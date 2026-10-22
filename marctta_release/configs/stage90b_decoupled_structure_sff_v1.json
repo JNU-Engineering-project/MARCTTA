@@ -1,0 +1,37 @@
+{
+  "stage": "STAGE90B_DECOUPLED_STRUCTURE_RETRIEVAL_SFF_V1",
+  "work_name": "Decoupled Structure Retrieval and Memory Trust",
+  "seed": 20261015,
+  "development_protocol": "C336+D336 Development; sealed C64/D64 Final Reserve excluded",
+  "development_c_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_c336_manifest.json",
+  "development_d_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_d336_manifest.json",
+  "chain_cache_root": "/home/zhaoruijin/research/ARC-SCITTA_stage89a/artifacts/stage89a_anatomy_residual_action_oracle_v1/cache",
+  "stage89a_artifact_root": "/home/zhaoruijin/research/ARC-SCITTA-stage89a-lvc/artifacts/stage89a_source_anchor_pro_lvc_v1",
+  "shape_stats": "/home/zhaoruijin/MOURUI/sictta_reproduction_20260827/outputs/anatomy_stats_source_train.json",
+  "memory_capacity": 40,
+  "top_k": 5,
+  "retrieval_layer": "med",
+  "cup_fallback_sum": 1e-6,
+  "probability_epsilon": 1e-7,
+  "sff_versions": ["V1_STAGE90_COUPLED", "V2_DECOUPLED_GLOBAL_SFF", "V3_GLOBAL_ALPHA_ONLY"],
+  "retrieval_ablations": ["GLOBAL", "DISC_ONLY", "CUP_ONLY", "DISC_CUP_SPLIT"],
+  "primary_sff_version": "V2_DECOUPLED_GLOBAL_SFF",
+  "primary_retrieval_variant": "DISC_CUP_SPLIT",
+  "composition_eligibility_arc_delta_pt": -0.20,
+  "material_v2_over_v3_pt": 0.05,
+  "stage90_expected": {
+    "GLOBAL": 0.825340576839249,
+    "DISC_ONLY": 0.8119515575939831,
+    "CUP_ONLY": 0.787692412377833,
+    "DISC_CUP_SPLIT": 0.7753393402960824
+  },
+  "baseline": {
+    "arc_cd": 0.8277039302472899,
+    "arc_dc": 0.8229772234312082,
+    "arc_overall": 0.825340576839249,
+    "stage89a_lvc": 0.8325664526973380
+  },
+  "final_reserve_used": false,
+  "gt_used_for_retrieval_or_sff": false,
+  "forbidden": ["C64", "D64", "DINO", "SAM", "LoRA", "Mamba", "selector_training", "oracle", "admission_change", "alignment_change"]
+}

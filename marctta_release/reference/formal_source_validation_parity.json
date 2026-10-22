@@ -1,0 +1,17 @@
+{
+  "evaluator": "Stage149A exact source-validation evaluator",
+  "manifest": "source_valid.csv in fixed manifest order",
+  "formal_baseline_values": {
+    "M1": 0.8402058945796037,
+    "M2": 0.842598462215112,
+    "M3": 0.8293214030093677
+  },
+  "reevaluated_values": {
+    "M1": 0.8402058945796037,
+    "M2": 0.842598462215112,
+    "M3": 0.8293214030093677
+  },
+  "absolute_delta": {"M1": 0.0, "M2": 0.0, "M3": 0.0},
+  "parity_status": "PASS",
+  "target_data_used": false
+}

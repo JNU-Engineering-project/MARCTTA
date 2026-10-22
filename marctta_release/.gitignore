@@ -1,0 +1,14 @@
+.runtime/
+results/
+__pycache__/
+*.py[cod]
+.venv/
+# These are required for reproducing the frozen evaluation.
+!checkpoints/
+!checkpoints/**
+!third_party/
+!third_party/**
+__pycache__/
+*.py[cod]
+training/
+artifacts/

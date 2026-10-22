@@ -1,0 +1,60 @@
+{
+  "mean_macro": 0.8423959591037035,
+  "mean_percent": 84.23959591037034,
+  "reference_macro": 0.8423959591037029,
+  "flows": [
+    {
+      "seed": 1,
+      "flow": "CD",
+      "macro": 0.8407605669377836,
+      "max_case_metric_abs_error": 0.0,
+      "memory_action_mismatches": 0
+    },
+    {
+      "seed": 1,
+      "flow": "DC",
+      "macro": 0.8408558467211695,
+      "max_case_metric_abs_error": 0.0,
+      "memory_action_mismatches": 0
+    },
+    {
+      "seed": 2,
+      "flow": "CD",
+      "macro": 0.8447611665481144,
+      "max_case_metric_abs_error": 0.0,
+      "memory_action_mismatches": 0
+    },
+    {
+      "seed": 2,
+      "flow": "DC",
+      "macro": 0.8469256365403153,
+      "max_case_metric_abs_error": 0.0,
+      "memory_action_mismatches": 0
+    },
+    {
+      "seed": 3,
+      "flow": "CD",
+      "macro": 0.8428437614375711,
+      "max_case_metric_abs_error": 0.0,
+      "memory_action_mismatches": 0
+    },
+    {
+      "seed": 3,
+      "flow": "DC",
+      "macro": 0.8382287764372671,
+      "max_case_metric_abs_error": 0.0,
+      "memory_action_mismatches": 0
+    }
+  ],
+  "verification_date": "2026-10-22",
+  "hardware": "NVIDIA GeForce RTX 4080",
+  "python": "3.9.25",
+  "pytorch": "2.1.2+cu121",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "scikit_learn": "1.6.1",
+  "joblib": "1.5.3",
+  "dataset": "Fundus-doFE, all manifest-referenced files matched SHA-256",
+  "execution": "Six complete flows were replayed in the local staging copy. After those processes started, unused copied modules were removed and auxiliary hardcoded paths were changed to relative paths. The final committed worktree was separately verified against the first 25 cases, including seven non-KEEP actions; all metrics and actions matched exactly.",
+  "scope": "Frozen-checkpoint evaluation; from-scratch training and policy fitting were not fully rerun."
+}

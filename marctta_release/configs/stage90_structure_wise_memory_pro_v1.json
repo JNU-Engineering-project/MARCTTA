@@ -1,0 +1,30 @@
+{
+  "stage": "STAGE90_STRUCTURE_WISE_MEMORY_PRO_V1",
+  "seed": 20261015,
+  "development_protocol": "C336+D336 Development; sealed C64/D64 Final Reserve excluded",
+  "development_c_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_c336_manifest.json",
+  "development_d_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_d336_manifest.json",
+  "chain_cache_root": "/home/zhaoruijin/research/ARC-SCITTA_stage89a/artifacts/stage89a_anatomy_residual_action_oracle_v1/cache",
+  "stage89a_artifact_root": "/home/zhaoruijin/research/ARC-SCITTA-stage89a-lvc/artifacts/stage89a_source_anchor_pro_lvc_v1",
+  "canonical_arc_module": "/home/zhaoruijin/research/ARC-SCITTA-stage76-p3/src/stage76_p3_rim_anatomy_proxy.py",
+  "official_safe_commit": "/home/zhaoruijin/MOURUI/arc_sictta_pressure_phase01_20260924_r4/src/strict_runner.py",
+  "shape_stats": "/home/zhaoruijin/MOURUI/sictta_reproduction_20260827/outputs/anatomy_stats_source_train.json",
+  "memory_capacity": 40,
+  "top_k": 5,
+  "retrieval_layer": "med",
+  "soft_pooling": true,
+  "cup_fallback_sum": 1e-6,
+  "probability_epsilon": 1e-7,
+  "ablations": ["GLOBAL", "DISC_ONLY", "CUP_ONLY", "DISC_CUP_SPLIT"],
+  "primary_variant": "DISC_CUP_SPLIT",
+  "source_anchor": "original case-scalar anatomy source anchor",
+  "stage89a_composition": "frozen OOF action schedule and frozen disagreement regions; no verifier refit",
+  "baseline": {
+    "arc_cd": 0.8277039302472899,
+    "arc_dc": 0.8229772234312082,
+    "arc_overall": 0.825340576839249,
+    "stage89a_lvc": 0.8325664526973380
+  },
+  "final_reserve_used": false,
+  "forbidden": ["C64", "D64", "DINO", "SAM", "LoRA", "Mamba", "selector_training", "oracle"]
+}

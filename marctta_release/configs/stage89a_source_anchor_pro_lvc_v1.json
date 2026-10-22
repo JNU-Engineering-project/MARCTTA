@@ -1,0 +1,29 @@
+{
+  "stage": "STAGE89A_SOURCE_ANCHOR_PRO_LOCAL_VERIFIED_COMMIT",
+  "seed": 20261015,
+  "metric_name": "per-case Macro Dice = mean(Ring Dice, Cup Dice)",
+  "development_protocol": "C336+D336 Development; sealed C64/D64 Final Reserve excluded",
+  "development_c_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_c336_manifest.json",
+  "development_d_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_d336_manifest.json",
+  "chain_cache_root": "/home/zhaoruijin/research/ARC-SCITTA_stage89a/artifacts/stage89a_anatomy_residual_action_oracle_v1/cache",
+  "chain_receipt_root": "/home/zhaoruijin/research/ARC-SCITTA_stage89a/artifacts/stage89a_anatomy_residual_action_oracle_v1",
+  "canonical_arc_module": "/home/zhaoruijin/research/ARC-SCITTA-stage76-p3/src/stage76_p3_rim_anatomy_proxy.py",
+  "official_safe_commit": "/home/zhaoruijin/MOURUI/arc_sictta_pressure_phase01_20260924_r4/src/strict_runner.py",
+  "shape_stats": "/home/zhaoruijin/MOURUI/sictta_reproduction_20260827/outputs/anatomy_stats_source_train.json",
+  "primary_region": "DISAGREEMENT_COMPONENTS",
+  "primary_grid": [8, 8],
+  "grid_sensitivity": [[4, 4], [16, 16]],
+  "component_connectivity": 8,
+  "component_cleanup": "3x3 binary closing, one iteration",
+  "small_component_pixels": 16,
+  "small_component_rule": "merge every component <16 pixels into one per-case residual-small region",
+  "anatomy_boundary_radius": 3,
+  "oracle_beam_width": 128,
+  "cv_folds": 5,
+  "final_reserve_used": false,
+  "baseline": {
+    "arc_cd": 0.8277039302472899,
+    "arc_dc": 0.8229772234312082,
+    "arc_overall": 0.825340576839249
+  }
+}

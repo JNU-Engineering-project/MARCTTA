@@ -1,0 +1,13 @@
+{
+  "action_scoring": "same online HGB scores, same strict threshold comparison, same score/action-id tie order",
+  "compatibility_source": "Stage149C dynamic Source V2 predictor compatibility logic",
+  "feature_schema": "same frozen runtime-derived features",
+  "memory_hgb_predictor": "frozen and unchanged",
+  "modified_check": "only the equality assertion against old-source per-occurrence schedule is bypassed using Stage149C sentinel",
+  "original_source_file": "/home/zhaoruijin/research/ARC-SCITTA-stage101b-3seed-rccff/src/stage101a_consequence_calibrated_feature_fusion_v1.py",
+  "original_source_sha256": "ceaa28a4250e48dedbb19ecc26da4fca1eb4727dfa1a69bab4614670df1719af",
+  "selected_tau": "frozen and unchanged",
+  "source_v2_runtime_features": "recomputed from the selected Source V2 checkpoint and live memory state",
+  "target_gt_accessed_for_compatibility_audit": false,
+  "target_gt_used_for_action_selection": false
+}

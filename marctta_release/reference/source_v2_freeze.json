@@ -1,0 +1,8 @@
+{
+  "SOURCE_V2_SELECTION_FROZEN": true,
+  "frozen_utc": "2026-10-20T13:52:56.993219+00:00",
+  "manifest_sha256": "18a69a995ac5d2f2c0c8839f1cb8061d5b0503ee9a5fb686278724054ef5cb1b",
+  "modification_forbidden_after_freeze": true,
+  "rule_sha256": "08043fa2919eff19d3c9732b50a3f0a9fca16ef856573467c56326b76b16444d",
+  "target_data_accessed": false
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "stage101b-canonical-source-model-lock-v1",
+  "provenance_source": "/home/zhaoruijin/research/ARC-SCITTA/configs/sictta_exact_comparison_contract.json",
+  "checkpoint_seeds": [1, 2, 3],
+  "checkpoint_pattern": "/home/zhaoruijin/MOURUI/sictta_reproduction_20260827/outputs/source_train_seed{seed}/best.pth",
+  "checkpoint_sha256": {
+    "1": "fd7ae9a07aa2cf44bdf2555dab31988a57864150e1535c3e011f956a20d211fa",
+    "2": "11a58f87f61350cc8d26f237ab4830837049be4490202822dcbba888f2c6c654",
+    "3": "6c7aeed14569ff2ea1072ee11725603bbc90a99c488adbdc4f3857d329e550e5"
+  },
+  "training_config_pattern": "/home/zhaoruijin/MOURUI/sictta_reproduction_20260827/outputs/source_train_seed{seed}/run_config.json",
+  "training_protocol": "200 epochs; A/B source_train208; source_valid52 checkpoint selection; equal A/B exposure",
+  "sampling_seed_101_is_not_a_source_training_seed": true
+}

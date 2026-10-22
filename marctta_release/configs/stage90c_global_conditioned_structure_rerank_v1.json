@@ -1,0 +1,39 @@
+{
+  "stage": "STAGE90C_GLOBAL_CONDITIONED_STRUCTURE_RERANK_V1",
+  "work_name": "Global-Conditioned Structure Retrieval",
+  "seed": 20261015,
+  "development_protocol": "C336+D336 Development; sealed C64/D64 Final Reserve excluded",
+  "development_c_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_c336_manifest.json",
+  "development_d_manifest": "/home/zhaoruijin/research/ARC-SCITTA-stage84a/outputs/stage84a_agreement_full_arc_smoke/stage84a_d336_manifest.json",
+  "chain_cache_root": "/home/zhaoruijin/research/ARC-SCITTA_stage89a/artifacts/stage89a_anatomy_residual_action_oracle_v1/cache",
+  "stage89a_artifact_root": "/home/zhaoruijin/research/ARC-SCITTA-stage89a-lvc/artifacts/stage89a_source_anchor_pro_lvc_v1",
+  "shape_stats": "/home/zhaoruijin/MOURUI/sictta_reproduction_20260827/outputs/anatomy_stats_source_train.json",
+  "memory_capacity": 40,
+  "top_k": 5,
+  "primary_shortlist_size": 10,
+  "shortlist_sensitivity": [8, 10, 15],
+  "retrieval_layer": "med",
+  "sff_weight_score": "selected_global_cosine",
+  "sff_alpha_score": "selected_global_cosine_mean",
+  "primary_variants": ["GLOBAL", "DISC_HIER", "CUP_HIER", "DISC_CUP_HIER"],
+  "stage90b_expected": {
+    "ARC": 0.825340576839249,
+    "PURE_DISC_V2": 0.8240000823332506,
+    "PURE_CUP_V2": 0.8190106894542578,
+    "PURE_SPLIT_V2": 0.817625284642459
+  },
+  "baseline": {
+    "arc_cd": 0.8277039302472899,
+    "arc_dc": 0.8229772234312082,
+    "arc_overall": 0.825340576839249,
+    "stage89a_lvc": 0.8325664526973380
+  },
+  "global_retention_threshold": 0.95,
+  "mechanism_improvement_threshold_pt": 0.20,
+  "sensitivity_material_difference_pt": 0.20,
+  "bidirectional_nonmaterial_drop_pt": -0.10,
+  "composition_eligibility_arc_delta_pt": -0.10,
+  "final_reserve_used": false,
+  "gt_used_for_retrieval_or_sff": false,
+  "forbidden": ["C64", "D64", "DINO", "SAM", "LoRA", "Mamba", "selector_training", "oracle", "admission_change", "alignment_change", "source_anchor_change", "memory_storage_change"]
+}

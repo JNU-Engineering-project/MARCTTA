@@ -1,0 +1,58 @@
+{
+  "full400_target_gt_accessed_before_freeze": false,
+  "seeds": [
+    {
+      "candidate": "TOP3_RAW_SOUP_BN",
+      "checkpoint": "/home/zhaoruijin/research/ARC-SCITTA-stage149b-source-stability-pro/artifacts/stage149b_source_training_stability_pro/seed1/soup_top3_bn.pt",
+      "seed": 1,
+      "selection_reason": "Highest exact Stage149A source_valid.csv Macro among the two preregistered candidates; selected TOP3_RAW_SOUP_BN.",
+      "sha256": "e65c8779ba1660a8421425d802b9e39ad6165e7697697a7a290955f958ef6e25",
+      "source_val": {
+        "assd": 2.858594902444265,
+        "cup": 0.8403115971660166,
+        "full_disc": 0.9520565559596352,
+        "macro": 0.8418753720298422,
+        "ring": 0.8434391468936678
+      },
+      "target_data_used": false
+    },
+    {
+      "candidate": "FORMAL_BEST",
+      "checkpoint": "/home/zhaoruijin/research/ARC-SCITTA/local_assets/checkpoints/source_train_seed2/best.pth",
+      "seed": 2,
+      "selection_reason": "Highest exact Stage149A source_valid.csv Macro among the two preregistered candidates; selected FORMAL_BEST.",
+      "sha256": "11a58f87f61350cc8d26f237ab4830837049be4490202822dcbba888f2c6c654",
+      "source_val": {
+        "assd": 3.1438791133870105,
+        "cup": 0.8409023813109582,
+        "full_disc": 0.9513810875780766,
+        "macro": 0.842598462215112,
+        "ring": 0.8442945431192654
+      },
+      "target_data_used": false
+    },
+    {
+      "candidate": "TOP3_RAW_SOUP_BN",
+      "checkpoint": "/home/zhaoruijin/research/ARC-SCITTA-stage149b-source-stability-pro/artifacts/stage149b_source_training_stability_pro/seed3/soup_top3_bn.pt",
+      "seed": 3,
+      "selection_reason": "Highest exact Stage149A source_valid.csv Macro among the two preregistered candidates; selected TOP3_RAW_SOUP_BN.",
+      "sha256": "3463567a0e834fea7b20bfacafdc4e0355969785f7e158cb331fcfd9bba9cae0",
+      "source_val": {
+        "assd": 3.1704774581385378,
+        "cup": 0.8341348059597629,
+        "full_disc": 0.9486883482712263,
+        "macro": 0.834906106109121,
+        "ring": 0.8356774062584787
+      },
+      "target_data_used": false
+    }
+  ],
+  "selection_data": "A+B source validation only",
+  "selection_rule": "For each seed, select argmax macro over {FORMAL_BEST, TOP3_RAW_SOUP_BN}, where macro is the mean of per-case Ring and Cup Dice over source_valid.csv in manifest order under the Stage149A exact evaluator.",
+  "selection_rule_sha256": "08043fa2919eff19d3c9732b50a3f0a9fca16ef856573467c56326b76b16444d",
+  "source_split_manifest_sha256": "3d942889c8c4ba58a1bbe8f0455d6afd70c4027b60b5bb54de36b2b1e269a88d",
+  "source_val_evaluator": "Stage149A exact per-image validation implementation",
+  "source_val_evaluator_sha256": "c4fc1e0f61341c9e3c873ca0b1ec7574e3834a39e0fdb68e9638b1c85a0bc1ae",
+  "stage": "STAGE151A_SOURCE_V2_FINAL_3SEED_6FLOW_FULL400",
+  "target_dev_used": false
+}
