@@ -1,1 +1,0 @@
-bash /home/zhaoruijin/research/ARC-SCITTA-marctta-ab-only-cd-clean/marctta_release/packages/MARC-TTA-MemoryPro-AB-Seed1/results/runs/seed1_cd_only_1600_20261107/run.sh

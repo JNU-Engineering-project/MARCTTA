@@ -1,9 +1,0 @@
-{
-  "seed": 1,
-  "cases": 52,
-  "checkpoint_sha256": "e65c8779ba1660a8421425d802b9e39ad6165e7697697a7a290955f958ef6e25",
-  "torch_2_0_1_cu118_portable_macro": 0.8418753720298421,
-  "source_selection_reference_macro": 0.8418753720298422,
-  "torch_2_1_2_cu121_original_and_portable_macro": 0.8418671452982497,
-  "note": "The portable evaluator reproduces the source-selection environment to floating-point precision; the 2.1.2 value was independently matched to the unchanged original evaluator."
-}

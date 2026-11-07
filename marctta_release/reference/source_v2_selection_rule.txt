@@ -1,1 +1,0 @@
-For each seed, select argmax macro over {FORMAL_BEST, TOP3_RAW_SOUP_BN}, where macro is the mean of per-case Ring and Cup Dice over source_valid.csv in manifest order under the Stage149A exact evaluator.

@@ -1,7 +1,0 @@
-.runtime/
-.runtime_ab_only/
-__pycache__/
-*.py[cod]
-*.log
-*.tmp
-.runtime_reproductions/

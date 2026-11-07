@@ -1,4 +1,0 @@
-{
-  "decision": "HARD_STOP_AFTER_EPOCH150",
-  "reason": "epoch100 gate allowed continuation only to 150"
-}

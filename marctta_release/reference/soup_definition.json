@@ -1,8 +1,0 @@
-{
-  "candidate_family": "TOP3_RAW_SOUP_BN",
-  "candidate_source": "raw checkpoints saved every 5 epochs",
-  "selection": "Top 3 by source-validation Macro within each seed",
-  "average": "equal arithmetic mean of floating learned parameters only",
-  "BN_buffers": "discard/reset; recalibrate from source_train only; do not average running stats or integer counters",
-  "recalibration": "source_train manifest order; batch 12; deterministic preprocessing; one no_grad pass; BN reset to 0/1/0, momentum=None; freeze parameters; eval mode otherwise"
-}
