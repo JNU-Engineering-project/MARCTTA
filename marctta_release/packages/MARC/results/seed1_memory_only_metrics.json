@@ -1,0 +1,97 @@
+{
+  "seed": 1,
+  "configuration": "A/B-only Memory Pro with its native fixed Source Anchor fusion; no separate Source Anchor Pro; upgraded LVC HGB off",
+  "metrics": {
+    "C": {
+      "n": 800,
+      "od_dice": 0.8321927515198904,
+      "oc_dice": 0.8353413455023806,
+      "macro_dice": 0.8337670485111355,
+      "macro_iou": 0.7251247523203586,
+      "assd": 4.569616068359762
+    },
+    "D": {
+      "n": 800,
+      "od_dice": 0.8300381398476628,
+      "oc_dice": 0.829137350606922,
+      "macro_dice": 0.8295877452272924,
+      "macro_iou": 0.7189052454360191,
+      "assd": 4.319973200077818
+    },
+    "CD_equal_domain": {
+      "od_dice": 0.8311154456837766,
+      "oc_dice": 0.8322393480546513,
+      "macro_dice": 0.8316773968692139,
+      "macro_iou": 0.7220149988781888,
+      "assd": 4.44479463421879
+    },
+    "first_visit": {
+      "n": 800,
+      "od_dice": 0.8286562609766567,
+      "oc_dice": 0.8269512954813001,
+      "macro_dice": 0.8278037782289784,
+      "macro_iou": 0.7165844471911257,
+      "assd": 4.486447562070192
+    },
+    "second_visit": {
+      "n": 800,
+      "od_dice": 0.8335746303908965,
+      "oc_dice": 0.8375274006280025,
+      "macro_dice": 0.8355510155094495,
+      "macro_iou": 0.727445550565252,
+      "assd": 4.403141706367388
+    },
+    "receipt_sha256": "5ef34eedd9e6520e3e6727ef8bfe491d8e58edf9557641fd96ade01beb2a8ef8",
+    "memory_pro_enabled": true,
+    "lvc_enabled": false
+  },
+  "manifest_sha256_original_absolute_paths": "0b1317cf3598e37a8da0c13fcfb77bc2cab91b37462400d815e1539237f0d662",
+  "stream_order_caveat": "The frozen C/D subsequence inherits the original source-score difficulty-balanced CDG ordering; it is not claimed to be target-label-blind.",
+  "result_provenance": "Copied from the completed Seed 1 four-way ablation; C/D GT was opened only in the post-inference scorer.",
+  "reference_no_pro": {
+    "C": {
+      "n": 800,
+      "od_dice": 0.8312654174197851,
+      "oc_dice": 0.8352383784555354,
+      "macro_dice": 0.8332518979376603,
+      "macro_iou": 0.7242973996239206,
+      "assd": 4.590372978731209
+    },
+    "D": {
+      "n": 800,
+      "od_dice": 0.8247153190477416,
+      "oc_dice": 0.8311442298848246,
+      "macro_dice": 0.8279297744662832,
+      "macro_iou": 0.7170070246642298,
+      "assd": 4.4795033303544916
+    },
+    "CD_equal_domain": {
+      "od_dice": 0.8279903682337634,
+      "oc_dice": 0.83319130417018,
+      "macro_dice": 0.8305908362019718,
+      "macro_iou": 0.7206522121440753,
+      "assd": 4.53493815454285
+    },
+    "first_visit": {
+      "n": 800,
+      "od_dice": 0.8257223213532344,
+      "oc_dice": 0.8282714660862532,
+      "macro_dice": 0.8269968937197438,
+      "macro_iou": 0.7155963778089316,
+      "assd": 4.567321203394957
+    },
+    "second_visit": {
+      "n": 800,
+      "od_dice": 0.8302584151142924,
+      "oc_dice": 0.8381111422541068,
+      "macro_dice": 0.8341847786841996,
+      "macro_iou": 0.725708046479219,
+      "assd": 4.502555105690745
+    },
+    "receipt_sha256": "c1ce74932164affa1dc39c29cdccb82f80c5d721ae8941a8fb5f4d0b692b90d1",
+    "memory_pro_enabled": false,
+    "lvc_enabled": false
+  },
+  "difference_vs_no_pro_macro_dice": 0.001086560667242109,
+  "difference_vs_no_pro_percentage_points": 0.10865606672421091
+}

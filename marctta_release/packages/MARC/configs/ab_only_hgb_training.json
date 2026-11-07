@@ -1,0 +1,56 @@
+{
+  "protocol": "A_B_ONLY_C_D_BLIND",
+  "source_seeds": [
+    1
+  ],
+  "hgb_random_state_base": 20261015,
+  "source_train_split": "208 legacy source_train images; source_valid 52 excluded from HGB fitting",
+  "source_oof_teacher": {
+    "folds": 5,
+    "group_key": "domain-qualified physical image ID",
+    "checkpoint_selection": "nested A/B source_train-only split; heldout source OOF fold excluded",
+    "source_valid_prediction_teacher": "trained and selected only from source_train; predicts source_valid for source-only validation",
+    "augmentation_views_and_trajectory_states": "inherit physical_image_id fold"
+  },
+  "hgb_folds": 5,
+  "deployment": {
+    "models": 5,
+    "inference_rule": "preserve original fold-routed inference: the target case fold from the original predeclared contiguous 80-case C/D blocks selects models[fold]",
+    "threshold_rule": "preserve the original fold-specific MAR threshold and fixed LVC 0.5 rule",
+    "rule_fixed_before_C_D": true,
+    "runtime_reference": "stage92a_full400_common.contiguous_full400_folds and stage101b_3seed_anchor_aware_residual_ccff_v1.py"
+  },
+  "MAR": {
+    "feature_dim": 108,
+    "estimator": "HistGradientBoostingRegressor",
+    "label": "MacroDice(candidate_query_output, AB_GT) - MacroDice(base_query_output, AB_GT)",
+    "label_scope": "immediate per-query consequence; no long-horizon Oracle claim",
+    "hgb_parameters": {
+      "learning_rate": 0.05,
+      "max_iter": 200,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 0.1
+    },
+    "calibration_fraction": 0.2,
+    "threshold_grid": [
+      0.0,
+      0.0005,
+      0.001,
+      0.002,
+      0.003,
+      0.005,
+      0.0075,
+      0.01
+    ],
+    "decision": "choose highest predicted legal SWAP only when the original fold-specific threshold selected on A/B training calibration groups is exceeded; otherwise KEEP",
+    "keep_is_model_row": false
+  },
+  "forbidden_training_fields": [
+    "C/D/G image or GT",
+    "GT-derived feature",
+    "Dice/IoU/ASSD in X",
+    "Oracle outcome in X",
+    "future stream state"
+  ],
+  "training_status": "COMPLETED_FOR_SEED1_MEMORY_PRO; model bundle and training receipt included"
+}
