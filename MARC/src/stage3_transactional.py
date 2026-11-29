@@ -26,7 +26,6 @@ import torch
 from PIL import Image
 from robustbench.seg_net.unet import UNet
 from sotas import sictta as official_sictta
-from table2_eval_faithful import DS, MAN
 import sictta_anatomy_v1_corrected as anatomy_v1
 
 
@@ -401,6 +400,8 @@ def transactional_step(adapter, anchor, x, name, shape_stats, history):
 
 def stage3_run(args):
     """Run one seed/order for baseline, v2 and the proposed stage3 mechanism."""
+    from table2_eval_faithful import DS, MAN
+
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)
@@ -538,6 +539,7 @@ def stage3_run(args):
 
 
 def run(args):
+    from table2_eval_faithful import DS, MAN
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(args.seed)

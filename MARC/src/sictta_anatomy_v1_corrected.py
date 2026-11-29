@@ -7,10 +7,7 @@ import numpy as np
 from scipy import ndimage
 
 class TTA(nn.Module):
-    """TTA adapts a model by entropy minimization during testing.
-
-    Once tented, a model adapts itself by updating on every forward.
-    """
+    """Use the source anatomy bounds and historical predictions for online memory admission."""
     def __init__(self, model, model_anchor, shape_stats_path):
         super().__init__()
         self.model = model

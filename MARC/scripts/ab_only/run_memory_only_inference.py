@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
 """Single-method, single-seed inference over the frozen 1,600-step C/D stream.
 
-Prediction phase is GT-blind. C/D masks are absent from the input manifest,
-the legacy target loader is replaced by a hard error, and file-open guards
-reject target mask paths. Metrics are computed by a separate post-run scorer.
+The input manifest contains C/D images, and a file-open guard rejects
+target mask paths. Metrics are computed by a separate post-run scorer.
 """
 from __future__ import annotations
-import argparse,csv,hashlib,importlib.util,json,os,random,sys,time
+import argparse,csv,hashlib,json,os,random,sys,time
 from pathlib import Path
 import joblib
 import numpy as np
 import torch
-from PIL import Image
 
 REPO=Path(__file__).resolve().parents[2]
-WORK=REPO
 RUNTIME=Path(os.environ.get('MARCTTA_RUNTIME',str(REPO/'.runtime_ab_only')))
 os.environ['MARCTTA_RUNTIME']=str(RUNTIME)
 sys.path[:0]=[str(REPO/'src'),str(REPO/'src/runtime_support'),str(REPO/'third_party'),str(REPO/'scripts')]
 MANIFEST=REPO/'manifests/CD_only_M123_1600.csv'
 MANIFEST_SHA='4f52a962b313c459cd0d26e254ca43f3f2255bd2a71691b4c8e516d145678afe'
 ROUTING=REPO/'manifests/CD_case_fold_map.csv'
+ROUTING_SHA='81eaeae188a3fae21c0dd9ded75a2b50ea5a0ada859494c6b835c87012b18a62'
 SOURCE_TRAIN=REPO/'manifests/AB_source_train.csv'
+SOURCE_TRAIN_SHA='4b6041967e72dba2da6381a44268a7f4f2fad222edb35e03f25b0006eb672df4'
 DATA_ROOT=Path(os.environ.get('MARC_DATA_ROOT','')).expanduser()
 SHAPE=REPO/'configs/anatomy_stats_source_train.json'
 ABLATION_ROOT=REPO/'artifacts/ab_only_rebuild/ablation_seed1'
@@ -54,8 +53,11 @@ def verify_manifest():
     for row in rows:
         if not Path(row['image']).is_file() or sha(row['image'])!=row['image_sha256']:
             raise RuntimeError(f"CD_IMAGE_HASH_MISMATCH:{row['case_id']}")
+    if sha(ROUTING) != ROUTING_SHA:
+        raise RuntimeError('FROZEN_C_D_ROUTING_HASH_MISMATCH')
     routing={r['formal_case_id']:int(r['routed_fold']) for r in readcsv(ROUTING)}
-    if not ids.issubset(routing):raise RuntimeError('FROZEN_C_D_ROUTING_MISSING_CASE')
+    if set(routing) != ids or set(routing.values()) != set(range(5)):
+        raise RuntimeError('FROZEN_C_D_ROUTING_CASE_OR_FOLD_MISMATCH')
     return rows,routing
 
 def install_no_target_gt_guard():
@@ -72,43 +74,33 @@ def install_no_target_gt_guard():
     return blocked
 
 def prepare_ab_source_manifest():
-    if not os.environ.get('MARC_DATA_ROOT') or not DATA_ROOT.is_dir():raise RuntimeError('SET_MARC_DATA_ROOT_TO_FUNDUS_DOFE_ROOT')
-    target=RUNTIME/'repro/manifests/source_train.csv';target.parent.mkdir(parents=True,exist_ok=True)
-    rows=[r for r in readcsv(SOURCE_TRAIN) if r['source_split_verified']=='source_train']
-    with target.open('w',newline='',encoding='utf-8') as f:
-        w=csv.DictWriter(f,fieldnames=['image','label','domain'],lineterminator='\n');w.writeheader()
-        for r in rows:
-            image=Path(r['image_path']);mask=Path(r['mask_path'])
-            image=image if image.is_absolute() else DATA_ROOT/image
-            mask=mask if mask.is_absolute() else DATA_ROOT/mask
-            w.writerow({'image':str(image.resolve()),'label':str(mask.resolve()),'domain':r['domain']})
+    """Resolve only the A/B images used for source RGB statistics."""
+    if sha(SOURCE_TRAIN) != SOURCE_TRAIN_SHA:
+        raise RuntimeError('FROZEN_AB_SOURCE_MANIFEST_HASH_MISMATCH')
+    domain_dirs = {'A': 'Domain1', 'B': 'Domain2'}
+    images = []
+    for row in readcsv(SOURCE_TRAIN):
+        domain = row['domain']
+        if row['source_split_verified'] != 'source_train' or domain not in domain_dirs:
+            raise RuntimeError('AB_SOURCE_TRAIN_SPLIT_REQUIRED')
+        image = (DATA_ROOT / row['image_path']).resolve()
+        if not image.is_relative_to((DATA_ROOT / domain_dirs[domain]).resolve()):
+            raise RuntimeError(f'AB_SOURCE_DOMAIN_PATH_MISMATCH:{image}')
+        images.append({'image': str(image), 'domain': domain})
+    target = RUNTIME / 'repro/manifests/AB_style_images.csv'
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open('w', newline='', encoding='utf-8') as handle:
+        writer = csv.DictWriter(handle, fieldnames=['image', 'domain'], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(images)
     return target
 
 def seed_everything(seed):
     random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
 
-def load_runtime():
-    import stage101b_3seed_anchor_aware_residual_ccff_v1 as historical
-    path=Path(historical.v1.__file__)
-    source=path.read_text()
-    guard='if expected_action is not None and selected_id != expected_action:'
-    if source.count(guard)==1:return historical
-    old='        if selected_id != expected_action:\n            raise RuntimeError(f"FROZEN_MEMORY_ACTION_MISMATCH:{occurrence_id}:{selected_id}:{expected_action}")'
-    new='        if expected_action != "UNSCHEDULED_DEV128" and selected_id != expected_action:\n            raise RuntimeError(f"FROZEN_MEMORY_ACTION_MISMATCH:{occurrence_id}:{selected_id}:{expected_action}")'
-    if source.count(old)!=1:raise RuntimeError('Unexpected Stage101A source; refusing to change the schedule guard')
-    spec=importlib.util.spec_from_file_location('stage151a_dynamic_source_v2_runtime',path)
-    dynamic=importlib.util.module_from_spec(spec);sys.modules[spec.name]=dynamic
-    exec(compile(source.replace(old,new),str(path),'exec'),dynamic.__dict__)
-    historical.v1=dynamic
-    return historical
-
-def build_marctta(seed,device,routing):
-    import stage101b_3seed_anchor_aware_residual_ccff_v1 as h
-    from stage101a_consequence_calibrated_feature_fusion_v1 import CCFFInstrumentedAdapter
-    # Existing official runtime bypasses only the frozen C/D action schedule;
-    # the 108-D/18-D policies and online state transitions remain untouched.
-    os.environ['MARCTTA_RUNTIME']=str(RUNTIME)
-    h=load_runtime()
+def build_marctta(seed,device):
+    import stage76_p3_rim_anatomy_proxy as p3
+    from frozen_cam import FrozenCAMAdapter
     source_manifest=json.loads((REPO/'reference/source_v2_manifest.json').read_text())
     source=next(x for x in source_manifest['seeds'] if int(x['seed'])==seed)
     checkpoint=REPO/'checkpoints'/f'seed{seed}'/'source.pt'
@@ -122,17 +114,15 @@ def build_marctta(seed,device,routing):
         or sha(REPO/'audit/memory_oof_predictions.jsonl')!=mr['oof_predictions_sha256']):
         raise RuntimeError('AB_ONLY_MEMORY_RECEIPT_GATE_FAIL')
     memory=joblib.load(mpath)
-    folds={case:int(fold) for case,fold in routing.items()}
-    memory={'columns':memory['columns'],'models':memory['models'],'fold_map':folds}
     tau={int(x['outer_fold']):float(x['selected_tau']) for x in mr['threshold_rows']}
     if len(memory['columns'])!=108 or set(memory['models'])!=set(range(5)) or set(tau)!=set(range(5)):
         raise RuntimeError('AB_ONLY_MEMORY_PRO_INFERENCE_SCHEMA_OR_FOLD_FAIL')
-    model=h.p3.make_model(device,checkpoint);anchor=h.p3.make_model(device,checkpoint).eval().requires_grad_(False)
-    adapter=CCFFInstrumentedAdapter(model,anchor,SHAPE,202)
+    model=p3.make_model(device,checkpoint);anchor=p3.make_model(device,checkpoint).eval().requires_grad_(False)
+    adapter=FrozenCAMAdapter(model,anchor,SHAPE,202)
     torch.random.set_rng_state(torch.Generator(device='cpu').manual_seed(202).get_state())
-    prepare_ab_source_manifest();mean,std=h.p3.source_style_stats(h.p3.REPRO/'manifests/source_train.csv')
+    mean,std=p3.source_style_stats(prepare_ab_source_manifest())
     shape=json.loads(SHAPE.read_text())
-    return (h,adapter,anchor,mean,std,shape,checkpoint,memory,tau,
+    return (adapter,anchor,mean,std,shape,checkpoint,memory,tau,
             {'native_method':'MARC-TTA A/B-only','source_weight_role':'Source V2 seed checkpoint',
              'memory_bundle_sha256':sha(mpath),
              'memory_training_receipt_sha256':sha(folder/'mar/training_receipt.json'),
@@ -171,18 +161,16 @@ def run(seed,gpu):
     out.mkdir(parents=True)
     blocked=install_no_target_gt_guard();start=time.time();seed_everything(202)
     import stage76_p3_rim_anatomy_proxy as p3
-    def forbidden_target_loader(*args,**kwargs):raise RuntimeError('C_D_GT_READ_BLOCKED_BY_TARGET_LOADER')
-    p3.load_target=forbidden_target_loader
-    h,adapter,anchor,mean,std,shape,checkpoint,memory,tau,details=build_marctta(seed,device,routing)
+    adapter,anchor,mean,std,shape,checkpoint,memory,tau,details=build_marctta(seed,device)
     def image_tensor(item):
         import pressure_loader
-        return h.p3.align_to_source(pressure_loader.load_image({'image':item['image'],'transform':'clean'}).to(device),mean,std)
+        return p3.align_to_source(pressure_loader.load_image({'image':item['image'],'transform':'clean'}).to(device),mean,std)
     if adapter.pool.max_length!=40 or adapter.topk!=5:raise RuntimeError('MARC_MEMORY_CONFIGURATION_MISMATCH')
     predictions=[];events=[];case_ids=[]
     with torch.inference_mode():
         for index,item in enumerate(rows):
             x=image_tensor(item);case_id=item['case_id'];fold=routing[case_id]
-            source=h.p3.to_prob(anchor(x))
+            source=p3.to_prob(anchor(x))
             occurrence=f'{run_id}:{index:04d}'
             result=adapter.step_selected_gt_free(x,case_id,source,shape,occurrence,memory,tau[fold],fold)
             selected=result['selected'];fused=result['base_probability'] if selected is None else selected['probability']

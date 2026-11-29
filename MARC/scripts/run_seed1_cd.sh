@@ -17,7 +17,8 @@ if [[ -e "$MARC_RUN_OUTPUT" || -e "$MARC_SCORE_OUTPUT" ]]; then
   exit 2
 fi
 export MARC_DATA_ROOT MARC_GPU MARC_RUN_TAG MARC_RUN_OUTPUT MARC_SCORE_OUTPUT MARCTTA_RUNTIME
-mkdir -p "$MARC_RUN_OUTPUT" "$MARC_SCORE_OUTPUT"
+# The inference runner creates its own directory to claim the run.
+mkdir -p "$(dirname "$MARC_RUN_OUTPUT")"
 cd "$PKG_ROOT"
 python scripts/run_memory_only_cd.py --data-root "$MARC_DATA_ROOT" --gpu "$MARC_GPU" --run
 python scripts/score_memory_only_cd.py

@@ -68,6 +68,8 @@ All main results in the paper are averaged across three independent Source V2 ch
 
 The current release in `MARC/` provides the self-contained **Seed 1 A/B-only C/D reference package** (frozen Source V2 Seed 1 weights, A/B-only five-fold HGB CAM evaluator, fixed native Source Anchor, manifests, verification receipts, and runnable scripts). The complete multi-seed, context-stress, and source-revisit code suite will be added upon publication.
 
+For this release, the [CAM training receipt](MARC/artifacts/ab_only_rebuild/frozen_pro/seed1/mar/training_receipt.json) identifies the frozen model and the original training data by SHA-256. The [source fold manifest](MARC/manifests/AB_source_hgb_folds.csv) lists the 208 A/B images. During C/D evaluation the runner uses the frozen evaluator to choose memory actions. The independent scorer opens target masks after it checks the prediction archive.
+
 ```text
 MARCTTA/
 ├── README.md                                  # Project overview and usage guide
