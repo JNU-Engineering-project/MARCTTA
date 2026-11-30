@@ -43,6 +43,8 @@ class FundusDataset(Dataset):
             self.rows = list(csv.DictReader(f))
         self.size = size
         for row in self.rows:
+            if row["domain"] not in {"A", "B"}:
+                raise ValueError(f"Expected an A/B source manifest, found domain {row['domain']!r} in {manifest}")
             if not Path(row["image"]).is_file() or not Path(row["label"]).is_file():
                 raise FileNotFoundError(row)
 

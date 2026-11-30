@@ -1,5 +1,5 @@
 {
-  "purpose": "Historical shared runtime imports required by the packaged frozen MARC inference path; these files do not enable standalone Source Anchor Pro/LVC.",
+  "purpose": "Historical sources and SHA-256 hashes for the shared memory, image-loading, baseline and evaluation modules.",
   "files": {
     "pressure_loader.py": "legacy/arc_sictta_pressure_phase01_20260924_r4/src/pressure_loader.py",
     "strict_runner.py": "legacy/arc_sictta_pressure_phase01_20260924_r4/src/strict_runner.py",

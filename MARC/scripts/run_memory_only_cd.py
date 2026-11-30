@@ -2,7 +2,6 @@
 """Run the packaged Seed 1: A/B Memory Pro + native Source Anchor only."""
 import argparse, os
 from pathlib import Path
-from ab_only.run_memory_only_inference import run
 
 def main():
     parser=argparse.ArgumentParser()
@@ -14,6 +13,7 @@ def main():
     os.environ['MARC_DATA_ROOT']=str(Path(args.data_root).expanduser().resolve())
     package_root=Path(__file__).resolve().parents[1]
     os.environ.setdefault('MARCTTA_RUNTIME',str(package_root/'.runtime_ab_only'))
+    from ab_only.run_memory_only_inference import run
     run(1,args.gpu)
 
 if __name__=='__main__':main()

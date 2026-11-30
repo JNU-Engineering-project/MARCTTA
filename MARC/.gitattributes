@@ -1,0 +1,5 @@
+# The release receipts and SHA256SUMS verify exact bytes on every platform.
+* text=auto eol=lf
+*.pt binary
+*.npz binary
+*.joblib binary

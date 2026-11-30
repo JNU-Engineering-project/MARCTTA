@@ -8,7 +8,6 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT=Path(__file__).resolve().parents[1]
-os.environ['MARCTTA_RUNTIME']=str(ROOT/'.runtime_ab_only')
 MANIFEST=ROOT/'manifests/CD_only_M123_1600.csv'
 RUN=Path(os.environ.get('MARC_RUN_OUTPUT',str(ROOT/'artifacts/ab_only_rebuild/ablation_seed1/CDONLY_MARCTTA_SEED1_ABL_MEMORY_ONLY'))).expanduser().resolve()
 SCORE_OUTPUT=Path(os.environ.get('MARC_SCORE_OUTPUT',str(ROOT/'results'))).expanduser().resolve()
@@ -20,6 +19,11 @@ def sha(path):
   for b in iter(lambda:f.read(1<<20),b''):h.update(b)
  return h.hexdigest()
 def mean(rows,keys):return {'n':len(rows),**{k:float(np.mean([r[k] for r in rows])) for k in keys}}
+
+def class_dice(predicted, truth):
+    denominator = int(predicted.sum() + truth.sum())
+    return float(2 * np.logical_and(predicted, truth).sum() / denominator) if denominator else 1.0
+
 def macro_iou(pred,target):
  vals=[]
  for c in (1,2):
@@ -32,7 +36,9 @@ def main():
  flow=list(csv.DictReader(MANIFEST.open(newline='',encoding='utf8')))
  receipt=json.loads((RUN/'inference_receipt.json').read_text());predfile=RUN/'predictions.npz'
  if receipt.get('steps')!=1600 or receipt.get('unique_cases')!=800 or receipt.get('flow_manifest_sha256')!=EXPECTED:raise RuntimeError('INFERENCE_RECEIPT_FAIL')
- if receipt.get('memory_pro_enabled') is not True or receipt.get('lvc_enabled') is not False or receipt.get('target_gt_read_during_prediction') or receipt.get('blocked_target_gt_paths'):raise RuntimeError('INFERENCE_PROTOCOL_FAIL')
+ if (receipt.get('memory_pro_enabled') is not True or receipt.get('lvc_enabled') is not False
+     or receipt.get('target_gt_read_during_prediction') is not False or receipt.get('blocked_target_gt_paths') != []):
+  raise RuntimeError('INFERENCE_PROTOCOL_FAIL')
  if sha(predfile)!=receipt.get('prediction_sha256'):raise RuntimeError('PREDICTION_HASH_FAIL')
  with np.load(predfile,allow_pickle=False) as z:
   ids=z['case_ids'].astype(str).tolist();preds=z['predictions'].astype(np.uint8)
@@ -46,14 +52,16 @@ def main():
   target=np.zeros(raw.shape,np.uint8);target[raw==128]=1;target[raw==0]=2
   if target.shape!=(320,320):target=ndimage.zoom(target,(320/target.shape[0],320/target.shape[1]),order=0).astype(np.uint8)
   targets[row['case_id']]=target;gt_hashes[row['case_id']]=sha(mask)
- sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/runtime_support')]
- import stage76_p3_rim_anatomy_proxy as p3
+ sys.path.insert(0,str(ROOT/'src/runtime_support'))
+ from surface_metrics_audit import evaluation_columns
  seen=defaultdict(int);rows=[]
  for step,(item,pred) in enumerate(zip(flow,preds)):
-  cid=item['case_id'];seen[cid]+=1;m=p3.multiclass_metrics(pred,targets[cid])
+  cid=item['case_id'];seen[cid]+=1;target=targets[cid]
+  rim=class_dice(pred==1,target==1);cup=class_dice(pred==2,target==2)
+  surface=evaluation_columns(pred,target)
   rows.append({'step':step,'case_id':cid,'domain':item['domain'],'visit':seen[cid],
-    'od_dice':float(m['ring']),'oc_dice':float(m['cup']),'macro_dice':float(m['macro']),
-    'macro_iou':macro_iou(pred,targets[cid]),'assd':float(m['assd'])})
+    'od_dice':rim,'oc_dice':cup,'macro_dice':(rim+cup)/2,
+    'macro_iou':macro_iou(pred,target),'assd':float(surface['surface_assd_equal_legacy_regions'])})
  keys=('od_dice','oc_dice','macro_dice','macro_iou','assd')
  summaries={d:mean([r for r in rows if r['domain']==d],keys) for d in ('C','D')}
  summaries['CD_equal_domain']={k:(summaries['C'][k]+summaries['D'][k])/2 for k in keys}
