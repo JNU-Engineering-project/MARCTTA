@@ -110,14 +110,16 @@ conda activate marc-seed1-cd
 
 Raw medical images and ground-truth masks are **not** redistributed in this repository. Please obtain the public colour fundus datasets directly from their original providers:
 
-| Dataset | Role in Study | Reference |
-| :--- | :--- | :--- |
-| **Drishti-GS** (`Domain1`) | Source A/B training, validation, RGB & anatomy statistics | Sivaswamy et al., *ISBI 2014* |
-| **RIM-ONE-r3** (`Domain2`) | Source A/B training, validation, RGB & anatomy statistics | Fumero et al., *CBMS 2011* |
-| **REFUGE C & D** (`Domain3`, `Domain4`) | Target evaluation groups (via the DoFE preprocessing package) | Orlando et al., *MedIA 2020*; Wang et al., *TMI 2020* |
-| **G1020** | Unlabelled external context in stress & revisit streams | Bajwa et al., *IJCNN 2020* |
-| **ORIGA** | Unlabelled interval context in PAPILA revisit protocol | Zhang et al., *EMBC 2010* |
-| **PAPILA** | Patient-grouped returning source (both eyes, 244 patients) | Kovalyk et al., *Scientific Data 2022* |
+| Dataset | Role in Study | Reference | Data access |
+| :--- | :--- | :--- | :--- |
+| **Drishti-GS** (`Domain1`) | Source A/B training, validation, RGB & anatomy statistics | Sivaswamy et al., *ISBI 2014* | [Dataset website](https://cvit.iiit.ac.in/projects/mip/drishti-gs/mip-dataset2/Home.php) / [DoFE package](https://github.com/emma-sjwang/Dofe) |
+| **RIM-ONE-r3** (`Domain2`) | Source A/B training, validation, RGB & anatomy statistics | Fumero et al., *CBMS 2011* | [Official releases (select r3)](https://medimrg.webs.ull.es/) / [r3 ZIP](https://medimrg.webs.ull.es/RIM-ONE-r3.zip) |
+| **REFUGE C & D** (`Domain3`, `Domain4`) | Target evaluation groups (via the DoFE preprocessing package) | Orlando et al., *MedIA 2020*; Wang et al., *TMI 2020* | [Challenge](https://refuge.grand-challenge.org/Details/) / [DoFE package](https://github.com/emma-sjwang/Dofe) / [DoFE download](https://drive.google.com/file/d/1p33nsWQaiZMAgsruDoJLyatoq5XAH-TH/view?usp=sharing) |
+| **G1020** | Unlabelled external context in stress & revisit streams | Bajwa et al., *IJCNN 2020* | [Original publication](https://doi.org/10.1109/IJCNN48605.2020.9207664) / [Third-party mirror (G1020 folder)](https://www.kaggle.com/datasets/arnavjain1/glaucoma-datasets?select=G1020) |
+| **ORIGA** | Unlabelled interval context in PAPILA revisit protocol | Zhang et al., *EMBC 2010* | [Original publication](https://doi.org/10.1109/IEMBS.2010.5626137) / [Third-party archive (ORIGA.rar)](https://zenodo.org/records/10674885) |
+| **PAPILA** | Patient-grouped returning source (both eyes, 244 patients) | Kovalyk et al., *Scientific Data 2022* | [Figshare dataset v1](https://doi.org/10.6084/m9.figshare.14798004.v1) |
+
+See [Datasets and access links](DATASETS.md) for release versions, original providers, preprocessing downloads and access conditions. Third-party mirrors are explicitly identified; the original providers' terms apply.
 
 For the packaged Seed 1 C/D runner in `MARC/`, organise the DoFE-preprocessed fundus directory as follows:
 
